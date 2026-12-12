@@ -325,7 +325,7 @@ export function LibraryPulseApp({ initialFeed }: { initialFeed: LibraryFeed | nu
               <span className="stamp-chip" aria-live="polite">
                 <span className={`dot${feed ? " dot--live" : ""}`} />
                 {copy.updated} <strong>{updatedLabel}</strong>
-                {dayLabel ? <span style={{ opacity: 0.7 }}>· {dayLabel}</span> : null}
+                {dayLabel ? <span style={{ opacity: 0.7, marginLeft: 5 }}>· {dayLabel}</span> : null}
               </span>
 
               <div className="lang-switch" role="group" aria-label="Language">

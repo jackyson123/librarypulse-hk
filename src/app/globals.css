@@ -832,6 +832,10 @@ body::before {
   white-space: nowrap;
 }
 
+.session-row--past {
+  opacity: 0.5;
+}
+
 .session-row--live .session-row__time::after {
   content: "";
   display: inline-block;

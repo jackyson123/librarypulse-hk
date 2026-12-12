@@ -130,10 +130,12 @@ export function Spotlight({
           slots.map((slot) => {
             const item = library.sessions.find((entry) => entry.start === slot.key);
             const count = sessionTotal(item);
-            const live = now ? new Date(now).getTime() >= new Date(slot.start).getTime() && new Date(now).getTime() < new Date(slot.end).getTime() : false;
+            const nowMs = now ?? 0;
+            const live = nowMs >= new Date(slot.start).getTime() && nowMs < new Date(slot.end).getTime();
+            const past = nowMs > 0 && new Date(slot.end).getTime() <= nowMs;
             const width = item ? Math.max(4, Math.round((count / maxTotal) * 100)) : 0;
             return (
-              <div className={`session-row${live ? " session-row--live" : ""}`} key={slot.key}>
+              <div className={`session-row${live ? " session-row--live" : ""}${past ? " session-row--past" : ""}`} key={slot.key}>
                 <span className="session-row__time">{rangeLabel(slot.start, slot.end, lang)}</span>
                 <span className="session-row__bar">
                   <span
