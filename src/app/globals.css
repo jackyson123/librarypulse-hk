@@ -1684,6 +1684,10 @@ body::before {
     gap: 8px;
     align-items: center;
   }
+  .m-nav {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
   .topbar__meta .stamp-chip:first-child {
     grid-column: 1 / -1;
     justify-self: start;
